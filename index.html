@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Mhd. Iqbal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Pengaturan Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigasi */
+        nav {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #0f172a;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 120px 20px 40px 20px;
+        }
+        .profile-img {
+            width: 200px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border: 4px solid white;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .hero h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            max-width: 800px;
+            color: #475569;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+            text-align: justify;
+            text-align-last: center;
+        }
+        
+        /* Pengaturan Kontak (Link Aktif) */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .contact-info a {
+            color: #2563eb;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .contact-info a:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        .contact-separator {
+            color: #cbd5e1;
+        }
+
+        .btn {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Bagian Konten Global */
+        section {
+            padding: 80px 5%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #0f172a;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #2563eb;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Profil & Keahlian */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .info-card h3 {
+            color: #0f172a;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+        .skill-list {
+            list-style: none;
+        }
+        .skill-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .skill-list li::before {
+            content: '•';
+            color: #2563eb;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Pengalaman Section */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .timeline-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid #2563eb;
+        }
+        .timeline-item h3 {
+            color: #0f172a;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        .timeline-item h4 {
+            color: #334155;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .timeline-item .date {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .timeline-item ul {
+            padding-left: 20px;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        .timeline-item ul li {
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; 
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                border-radius: 12px;
+                padding: 15px;
+            }
+            .contact-separator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <div class="logo">MHD. IQBAL</div>
+        <div class="nav-links">
+            <a href="#beranda">Beranda</a>
+            <a href="#profil">Profil & Keahlian</a>
+            <a href="#pengalaman">Pengalaman</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <!-- Nama file di bawah ini harus sama persis dengan nama file fotomu -->
+        <img src="Pas Foto_.jpg" alt="Foto Profil Mhd. Iqbal" class="profile-img">
+        
+        <h1>Mhd. Iqbal</h1>
+        <h2>Mahasiswa Perencanaan Wilayah dan Kota | Institut Teknologi Sumatera</h2>
+        
+        <!-- Bagian Kontak (WA Dihapus) -->
+        <div class="contact-info">
+            <span>NIM: 125220102</span>
+            <span class="contact-separator">|</span>
+            <span>Email: <a href="mailto:mhdiqbal.125220102@student.itera.ac.id">mhdiqbal.125220102@student.itera.ac.id</a></span>
+            <span class="contact-separator">|</span>
+            <span>LinkedIn: <a href="https://www.linkedin.com/in/Mhdiqbal13" target="_blank">linkedin.com/in/Mhdiqbal13</a></span>
+        </div>
+
+        <!-- Bio yang lebih profesional -->
+        <p>Saya adalah Mahasiswa Perencanaan Wilayah dan Kota di Institut Teknologi Sumatera (ITERA) asal Padang Pariaman (lahir 13 April 2007) yang memiliki komitmen tinggi dan semangat profesional. Saya memiliki pengalaman yang solid dalam mengelola berbagai kegiatan kemahasiswaan, koordinasi lapangan, hingga manajemen operasional dan logistik di tingkat program studi maupun institusi. Terbiasa bekerja sama dalam tim, mudah beradaptasi dengan lingkungan kerja yang dinamis, serta mampu berkoordinasi secara taktis untuk mendukung keberhasilan setiap rangkaian acara.</p>
+        
+        <a href="#pengalaman" class="btn">Lihat Pengalaman</a>
+    </section>
+
+    <!-- Profil & Keahlian Section -->
+    <section id="profil" style="background-color: #f1f5f9;">
+        <h2 class="section-title">Pendidikan & Keahlian</h2>
+        <div class="grid-2">
+            <div class="info-card">
+                <h3>Riwayat Pendidikan</h3>
+                <ul class="skill-list">
+                    <li>
+                        <strong>Institut Teknologi Sumatera (ITERA)</strong><br>
+                        Program Studi Perencanaan Wilayah dan Kota<br>
+                        <span style="color: #64748b; font-size: 0.9rem;">2025 - Sekarang</span>
+                    </li>
+                    <li style="margin-top: 15px;">
+                        <strong>SMAN 1 Enam Lingkung, Sumatera Barat</strong><br>
+                        Jurusan MIPA<br>
+                        <span style="color: #64748b; font-size: 0.9rem;">2022 - 2025</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>Keahlian (Skills)</h3>
+                <ul class="skill-list">
+                    <li><strong>Software & Pemetaan:</strong> ArcMap (GIS)</li>
+                    <li><strong>Desain & Media Kreatif:</strong> Canva</li>
+                    <li><strong>Aplikasi Perkantoran:</strong> Microsoft Word, PowerPoint</li>
+                    <li><strong>Teknis Operasional:</strong> Koordinasi Lapangan & Mobilisasi Massa</li>
+                    <li><strong>Manajemen Kegiatan:</strong> Pengelolaan Logistik & Penyusunan SOP</li>
+                    <li><strong>Soft Skills:</strong> Kepemimpinan, Komunikasi Interpersonal, Manajemen Waktu, Problem Solving, Kedisiplinan</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pengalaman Section (Menampilkan Seluruh 9 Pengalaman) -->
+    <section id="pengalaman">
+        <h2 class="section-title">Pengalaman Organisasi & Kepanitiaan</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <h3>Staf Operasional, Subdivisi Logistik</h3>
+                <h4>Program Pengenalan Lingkungan Kampus (PPLK) ITERA 2026</h4>
+                <span class="date">Juni 2026 - Sekarang</span>
+                <ul>
+                    <li>Merencanakan, menyediakan, dan mengelola kebutuhan logistik serta perlengkapan untuk kelancaran acara berskala institut.</li>
+                    <li>Melakukan koordinasi intensif dengan berbagai divisi guna memastikan distribusi fasilitas pendukung berjalan tepat waktu dan efisien.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Staf Koordinator Lapangan</h3>
+                <h4>Dies Natalis HMP Mandalanata ITERA ke-13</h4>
+                <span class="date">Juni 2026 - Sekarang</span>
+                <ul>
+                    <li>Menyusun strategi alur pergerakan massa dan memastikan ketertiban situasi lapangan.</li>
+                    <li>Mengantisipasi hambatan teknis di lapangan dengan berkoordinasi secara responsif bersama tim eksekutor.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Staf Operasional Lapangan, Subdivisi Akomodasi</h3>
+                <h4>Ruang Plano 8.0</h4>
+                <span class="date">Juni 2026 - Sekarang</span>
+                <ul>
+                    <li>Mengatur dan memfasilitasi kebutuhan akomodasi serta transportasi bagi pengisi acara, tamu undangan, dan panitia.</li>
+                    <li>Memastikan kesiapan tempat dan tata letak operasional kegiatan sesuai perencanaan teknis awal.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Staf Koordinator Lapangan</h3>
+                <h4>Riuh Wisuda x Wishnight Party HMP Mandalanata ITERA</h4>
+                <span class="date">Juni 2026 - Sekarang</span>
+                <ul>
+                    <li>Mengordinasikan massa riuh dan para wisudawan PWK ITERA agar prosesi perayaan berjalan tertib.</li>
+                    <li>Mengordinasikan pelaksanaan teknis kegiatan di lapangan secara berkala untuk menjaga ketepatan waktu rundown.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Kepala Subdivisi Koordinator Lapangan</h3>
+                <h4>First Gathering Planologi ITERA 2026</h4>
+                <span class="date">Juni 2026 - Sekarang</span>
+                <ul>
+                    <li>Memimpin dan mengordinasikan pelaksanaan teknis kegiatan di lapangan guna menyelaraskan kinerja anggota tim.</li>
+                    <li>Memastikan mobilisasi seluruh peserta gathering berjalan tertib, aman, dan sesuai jadwal.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Staf Koordinator Lapangan</h3>
+                <h4>Badan Pengurus Harian (BPH) Planologi ITERA 2025</h4>
+                <span class="date">April 2026 - Sekarang</span>
+                <ul>
+                    <li>Membantu mobilisasi angkatan dalam kegiatan internal maupun eksternal untuk memperkuat soliditas.</li>
+                    <li>Mengordinasikan pergerakan rekan angkatan secara taktis pada penugasan langsung di lapangan.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Staf Koordinator Lapangan</h3>
+                <h4>Malam Keakraban Planologi ITERA 2025</h4>
+                <span class="date">Maret - Mei 2026</span>
+                <ul>
+                    <li>Mengatur mobilisasi, ketertiban, dan kenyamanan peserta selama rangkaian acara.</li>
+                    <li>Berkoordinasi aktif dengan panitia inti dan divisi lain untuk kelancaran eksekusi acara di venue.</li>
+                </ul>
+            </div>
+            
+            <div class="timeline-item">
+                <h3>Ketua Pelaksana</h3>
+                <h4>Iftar Jama'i Planologi ITERA 2025</h4>
+                <span class="date">Februari - Maret 2026</span>
+                <ul>
+                    <li>Memimpin, mengarahkan, dan mengordinasikan seluruh rangkaian kegiatan dari perencanaan hingga evaluasi akhir.</li>
+                    <li>Memastikan program kerja terlaksana sukses sesuai perencanaan strategis dan target sasaran.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Kepala Divisi Publikasi, Desain, dan Dokumentasi</h3>
+                <h4>Pemilihan Ketua Angkatan Planologi ITERA 2025</h4>
+                <span class="date">November 2025 - Februari 2026</span>
+                <ul>
+                    <li>Merancang konsep visual, strategi publikasi media sosial, dan memimpin tim dokumentasi.</li>
+                    <li>Memastikan pembuatan konten publikasi kreatif selesai tepat waktu guna meningkatkan awareness audiens.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Mhd. Iqbal. Dibuat dengan dedikasi.</p>
+    </footer>
+
+</body>
+</html>
